@@ -1,0 +1,6 @@
+{
+  "name": "Lifeline Group",
+  "description": "Lifeline Group — A family of companies serving Bangladesh's health industry since 2001 across pharmaceutical packaging, animal feed supply, and healthcare.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -52,7 +52,7 @@ export default function App() {
     useState<CompanyDivision | null>(null);
   const [applyingRole, setApplyingRole] = useState<CareerRole | null>(null);
   const [preselectedInquiryDivision, setPreselectedInquiryDivision] = useState(
-    'Pharmaceutical Packaging'
+    'Necon Impex Limited'
   );
 
   const [inquiries, setInquiries] = useState<InquiryRecord[]>(() =>

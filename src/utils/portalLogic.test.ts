@@ -18,10 +18,11 @@ import {
 } from './portalLogic';
 
 test('filterCompaniesByVertical returns all or specific vertical', () => {
-  assert.equal(filterCompaniesByVertical(COMPANY_DIVISIONS, 'all').length, 3);
+  assert.equal(filterCompaniesByVertical(COMPANY_DIVISIONS, 'all').length, 5);
   const feedOnly = filterCompaniesByVertical(COMPANY_DIVISIONS, 'animal-feed-supply');
   assert.equal(feedOnly.length, 1);
-  assert.equal(feedOnly[0].id, 'lifeline-agrovet');
+  assert.equal(feedOnly[0].id, 'nutrihealth');
+  assert.equal(filterCompaniesByVertical(COMPANY_DIVISIONS, 'healthcare').length, 2);
 });
 
 test('filterCareerRoles filters by vertical and search query', () => {
@@ -99,7 +100,7 @@ test('createInquiryRecord and status transitions update immutably', () => {
   const updated = advanceInquiryStatus([created, ...INITIAL_INQUIRIES], created.id);
   assert.equal(updated[0].status, 'In Review');
 
-  const cycled = cycleDispatchStatus(INITIAL_DISPATCH_BATCHES, 'LLP-8849-B');
-  const updatedBatch = cycled.find((b) => b.batchCode === 'LLP-8849-B');
+  const cycled = cycleDispatchStatus(INITIAL_DISPATCH_BATCHES, 'SMP-8849-B');
+  const updatedBatch = cycled.find((b) => b.batchCode === 'SMP-8849-B');
   assert.equal(updatedBatch?.status, 'Cleared');
 });

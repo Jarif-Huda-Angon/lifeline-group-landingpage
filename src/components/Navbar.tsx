@@ -1,5 +1,6 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { LIFELINE_GROUP_LOGO } from '../data/lifelineData';
 
 export type ActiveView = 'public' | 'portal';
 
@@ -9,33 +10,18 @@ interface NavbarProps {
   onOpenPortal: () => void;
 }
 
-export function BrandCrest({ className = 'h-8 w-7' }: { className?: string }) {
+export function BrandLogo({ className = '' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 36 42"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
+    <span
+      className={`inline-flex h-11 w-[156px] items-center justify-center overflow-hidden ${className}`}
     >
-      <path
-        d="M18 2L33 7.5V20.5C33 30.2 26.5 37.6 18 40C9.5 37.6 3 30.2 3 20.5V7.5L18 2Z"
-        fill="#0C1F3A"
-        stroke="#B68F40"
-        strokeWidth="1.75"
+      <img
+        src={LIFELINE_GROUP_LOGO}
+        alt="Lifeline Group"
+        referrerPolicy="no-referrer"
+        className="h-[156px] w-[156px] max-w-none shrink-0 object-contain"
       />
-      <text
-        x="18"
-        y="26.5"
-        textAnchor="middle"
-        fill="#CCA656"
-        fontFamily="Playfair Display, Georgia, serif"
-        fontSize="17"
-        fontWeight="600"
-      >
-        L
-      </text>
-    </svg>
+    </span>
   );
 }
 
@@ -59,19 +45,17 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6 lg:h-[72px] lg:px-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Official Lifeline Group Brand Logo */}
         <a
           href="#top"
+          aria-label="Lifeline Group home"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('top');
           }}
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B68F40]"
+          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B68F40]"
         >
-          <BrandCrest className="h-8 w-7 shrink-0" />
-          <span className="font-display text-[21px] font-normal tracking-tight text-[#0C1F3A]">
-            Lifeline Group
-          </span>
+          <BrandLogo />
         </a>
 
         {/* Zone 2: 5 concise single-line text links */}

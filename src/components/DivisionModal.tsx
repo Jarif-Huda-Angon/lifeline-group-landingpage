@@ -37,16 +37,26 @@ export function DivisionModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-5">
-          <div>
-            <div className="text-xs font-medium tracking-[0.12em] text-[#9C7830] uppercase">
-              {division.verticalLabel} · Est. {division.established}
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:flex h-14 w-28 shrink-0 items-center justify-center border border-slate-200 bg-white p-2">
+              <img
+                src={division.logo}
+                alt={division.logoAlt}
+                referrerPolicy="no-referrer"
+                className="max-h-10 w-auto max-w-full object-contain"
+              />
             </div>
-            <h3
-              id="division-modal-title"
-              className="mt-1 font-display text-2xl text-[#0C1F3A]"
-            >
-              {division.name}
-            </h3>
+            <div>
+              <div className="text-xs font-medium tracking-[0.12em] text-[#9C7830] uppercase">
+                Sister Concern · {division.verticalLabel} · Est. {division.established}
+              </div>
+              <h3
+                id="division-modal-title"
+                className="mt-1 font-display text-2xl text-[#0C1F3A]"
+              >
+                {division.name}
+              </h3>
+            </div>
           </div>
           <button
             type="button"
@@ -124,11 +134,11 @@ export function DivisionModal({
             type="button"
             onClick={() => {
               onClose();
-              onRequestQuote(division.verticalLabel);
+              onRequestQuote(division.name);
             }}
             className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-[2px] bg-[#0C1F3A] px-5 py-2.5 text-xs font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[#132D52]"
           >
-            <span>Request Division Quote</span>
+            <span>Request Company Inquiry</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>

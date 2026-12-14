@@ -13,9 +13,11 @@ interface ContactSectionProps {
 }
 
 const DIVISION_OPTIONS = [
-  'Pharmaceutical Packaging',
-  'Animal Feed Supply',
-  'Healthcare & Diagnostics',
+  'Necon Impex Limited',
+  'Symport',
+  'Nutrihealth Ltd.',
+  'Lifeline Diagnostic',
+  'Meena IVF',
   'Global Partnership / Principal',
   'Corporate & General Inquiries',
 ];

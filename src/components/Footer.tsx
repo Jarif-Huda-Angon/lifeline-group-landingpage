@@ -1,4 +1,4 @@
-import { BrandCrest } from './Navbar';
+import { BrandLogo } from './Navbar';
 
 interface FooterProps {
   onNavigateSection: (sectionId: string) => void;
@@ -9,21 +9,18 @@ export function Footer({ onNavigateSection, onOpenPortal }: FooterProps) {
   return (
     <footer className="border-t border-slate-200 bg-[#081529] py-12 text-slate-300">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <div className="flex items-center gap-3">
-          <BrandCrest className="h-7 w-6 shrink-0" />
-          <div>
-            <div className="font-display text-lg text-white">
-              Lifeline Group
-            </div>
-            <div className="text-xs text-slate-400">
-              Dhaka, Bangladesh · Established 2001
-            </div>
+        <div className="flex items-center gap-4">
+          <div className="rounded-[2px] bg-white px-2.5 py-0.5">
+            <BrandLogo className="h-9 w-[124px]" />
+          </div>
+          <div className="text-xs text-slate-400">
+            Dhaka, Bangladesh · Established 2001
           </div>
         </div>
 
         <nav
           aria-label="Footer navigation"
-          className="flex flex-wrap items-center gap-6 text-xs text-slate-300"
+          className="flex flex-wrap items-center gap-5 text-xs text-slate-300"
         >
           <a
             href="#about"
@@ -31,7 +28,7 @@ export function Footer({ onNavigateSection, onOpenPortal }: FooterProps) {
               e.preventDefault();
               onNavigateSection('about');
             }}
-            className="hover:text-white"
+            className="whitespace-nowrap hover:text-white"
           >
             About
           </a>
@@ -41,7 +38,7 @@ export function Footer({ onNavigateSection, onOpenPortal }: FooterProps) {
               e.preventDefault();
               onNavigateSection('companies');
             }}
-            className="hover:text-white"
+            className="whitespace-nowrap hover:text-white"
           >
             Our companies
           </a>

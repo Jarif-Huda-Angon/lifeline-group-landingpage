@@ -15,7 +15,7 @@ interface CompaniesSectionProps {
 }
 
 const FILTER_OPTIONS: { id: VerticalFilter; label: string }[] = [
-  { id: 'all', label: 'All Divisions' },
+  { id: 'all', label: 'All Sister Concerns' },
   { id: 'pharmaceutical-packaging', label: 'Pharma Packaging' },
   { id: 'animal-feed-supply', label: 'Animal Feed' },
   { id: 'healthcare', label: 'Healthcare' },
@@ -26,7 +26,7 @@ export function CompaniesSection({
   onRequestQuote,
 }: CompaniesSectionProps) {
   const [activeFilter, setActiveFilter] = useState<VerticalFilter>('all');
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({});
 
   const visibleCompanies = filterCompaniesByVertical(
     COMPANY_DIVISIONS,
@@ -44,18 +44,18 @@ export function CompaniesSection({
                 aria-hidden="true"
               />
               <span className="text-xs font-semibold tracking-[0.16em] text-[#9C7830] uppercase">
-                Our Operating Companies
+                Our Companies &amp; Sister Concerns
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-normal leading-[1.15] text-[#0C1F3A] [text-wrap:balance]">
-              Three specialist businesses under one quality standard
+              Five specialist sister concerns under one quality standard
             </h2>
           </div>
 
           {/* Interactive Filter Tabs */}
           <div
             role="tablist"
-            aria-label="Filter companies by industry vertical"
+            aria-label="Filter sister concerns by industry vertical"
             className="flex max-w-full items-center gap-1 overflow-x-auto rounded-[2px] border border-slate-200 bg-[#FAF9F6] p-1 shrink-0"
           >
             {FILTER_OPTIONS.map((opt) => {
@@ -80,35 +80,35 @@ export function CompaniesSection({
           </div>
         </div>
 
-        {/* Division Cards */}
-        <div className="mt-12 grid gap-8 lg:grid-cols-3">
+        {/* Sister Concern Cards */}
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {visibleCompanies.map((company, index) => {
-            const hasImageError = Boolean(failedImages[company.id]);
+            const hasLogoError = Boolean(failedLogos[company.id]);
             return (
               <article
                 key={company.id}
                 className="flex flex-col justify-between border border-slate-200 bg-white transition-colors duration-150 hover:border-slate-300"
               >
                 <div>
-                  {/* Image Container with Fallback */}
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                    {!hasImageError ? (
+                  {/* Sister Concern Official Logo Showcase */}
+                  <div className="flex h-32 w-full items-center justify-center border-b border-slate-200 bg-white px-8 py-5">
+                    {!hasLogoError ? (
                       <img
-                        src={company.image}
-                        alt={company.imageAlt}
+                        src={company.logo}
+                        alt={company.logoAlt}
                         referrerPolicy="no-referrer"
                         onError={() =>
-                          setFailedImages((prev) => ({
+                          setFailedLogos((prev) => ({
                             ...prev,
                             [company.id]: true,
                           }))
                         }
-                        className="h-full w-full object-cover"
+                        className="max-h-20 w-auto max-w-[210px] object-contain"
                       />
                     ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0C1F3A] to-[#132D52] p-6 text-center text-white">
+                      <div className="flex items-center gap-2 text-[#0C1F3A]">
                         <Building2
-                          className="mb-3 h-8 w-8 text-[#CCA656]"
+                          className="h-6 w-6 text-[#B68F40]"
                           aria-hidden="true"
                         />
                         <span className="font-display text-lg">
@@ -161,13 +161,13 @@ export function CompaniesSection({
                     onClick={() => onSelectDivision(company)}
                     className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold tracking-[0.08em] text-[#0C1F3A] uppercase whitespace-nowrap shrink-0 hover:text-[#9C7830]"
                   >
-                    <span>View Division Profile</span>
+                    <span>View Company Profile</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => onRequestQuote(company.verticalLabel)}
+                    onClick={() => onRequestQuote(company.name)}
                     className="cursor-pointer text-xs font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 whitespace-nowrap shrink-0 hover:text-[#0C1F3A]"
                   >
                     Inquire
